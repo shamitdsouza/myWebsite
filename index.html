@@ -6,12 +6,46 @@
   <title>Shamit D’Souza</title>
   <link rel="icon" href="data:,">
   <style>
+    :root {
+      --sky: #f5eddf;
+      scrollbar-width: none;
+      overscroll-behavior: none;
+      scroll-snap-type: y mandatory;
+    }
+
+    :root::-webkit-scrollbar {
+      display: none;
+    }
+
     body {
       margin: 0;
-      background: #f5ecdc;
+      background: var(--sky);
     }
 
     main {
+      position: relative;
+      min-height: calc(100svh + 200px);
+    }
+
+    .photo-stops {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .photo-stops div {
+      height: 100px;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+    }
+
+    .photo-stage {
+      box-sizing: border-box;
+      position: sticky;
+      top: 0;
+      min-height: 100svh;
+      display: grid;
+      align-content: start;
       padding: clamp(3rem, 11vh, 7rem) 1.5rem 2rem;
     }
 
@@ -20,8 +54,76 @@
       margin: 0 auto;
     }
 
+    .photo-stage figure {
+      grid-area: 1 / 1;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .photo-stage figure[aria-hidden="false"] {
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .photo-controls {
+      grid-area: 1 / 1;
+      align-self: end;
+      justify-self: center;
+      width: min(100%, 48rem);
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.35rem;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .photo-controls button {
+      display: inline-grid;
+      place-items: center;
+      min-width: 2rem;
+      padding: 0 0.25rem;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      -webkit-tap-highlight-color: transparent;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+
+    .photo-controls button svg {
+      display: block;
+      width: 0.55rem;
+      height: 0.7rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.25;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .photo-controls button:first-child svg {
+      scale: -1 1;
+    }
+
+    .photo-controls button[aria-disabled="true"] {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    .photo-controls button:focus-visible {
+      outline: none;
+      color: #332b22;
+    }
+
     figcaption {
       margin-top: 0.5rem;
+    }
+
+    figcaption,
+    .photo-controls {
       color: #776e62;
       font-family: Georgia, "Times New Roman", serif;
       font-size: 0.8125rem;
@@ -29,7 +131,20 @@
     }
 
     .photo {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
       box-shadow: 4px 4px 0 rgb(95 79 55 / 14%);
+    }
+
+    .photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("film-grain.png") repeat;
+      mix-blend-mode: soft-light;
+      opacity: 0.19;
+      pointer-events: none;
     }
 
     img {
@@ -41,17 +156,132 @@
       object-position: center 14%;
       filter: sepia(22%) saturate(82%) contrast(94%) brightness(103%);
     }
+    .photo-opening::after {
+      background-size: 160px;
+      mix-blend-mode: overlay;
+      opacity: 0.28;
+    }
+
+    .photo-opening img {
+      filter: sepia(24%) saturate(80%) contrast(83%) brightness(110%);
+    }
+
+    .photo-graded img {
+      filter: contrast(94%) brightness(102%);
+    }
+
+    .photo img.photo-glow {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      filter: grayscale(35%) brightness(105%) contrast(220%) blur(6px);
+      mix-blend-mode: screen;
+      opacity: 0.19;
+      pointer-events: none;
+    }
   </style>
 </head>
 <body>
   <main>
-    <figure>
-      <div class="photo">
-        <img src="suburbs.avif" width="1280" height="960"
-             alt="A residential neighborhood in Santa Clara, California">
+    <div class="photo-stops" aria-hidden="true">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    <div class="photo-stage">
+      <figure aria-hidden="false">
+        <div class="photo photo-opening">
+          <img src="santa_clara.avif" width="1280" height="800"
+               alt="Aerial view of Santa Clara homes with hills on the horizon">
+        </div>
+        <figcaption>Santa Clara, CA</figcaption>
+      </figure>
+      <figure aria-hidden="true">
+        <div class="photo photo-graded">
+          <img src="bellarmine.jpg" width="820" height="328"
+               alt="Bellarmine College Preparatory’s campus entrance and school sign">
+        </div>
+        <figcaption>San Jose, CA</figcaption>
+      </figure>
+      <figure aria-hidden="true">
+        <div class="photo photo-graded">
+          <img src="palo_alto2.jpg" width="900" height="360"
+               alt="Stanford’s Hoover Tower above trees with hazy hills in the distance">
+        </div>
+        <figcaption>Palo Alto, CA</figcaption>
+      </figure>
+      <div class="photo-controls" role="group" aria-label="Photo navigation">
+        <button type="button" aria-label="Previous photo" aria-disabled="true">
+          <svg viewBox="0 0 8 10" aria-hidden="true">
+            <path d="M2 1 L6 5 L2 9"/>
+          </svg>
+        </button>
+        <button type="button" aria-label="Next photo" aria-disabled="false">
+          <svg viewBox="0 0 8 10" aria-hidden="true">
+            <path d="M2 1 L6 5 L2 9"/>
+          </svg>
+        </button>
       </div>
-      <figcaption>San Jose, CA</figcaption>
-    </figure>
+    </div>
   </main>
+  <script>
+    const gallery = document.querySelector('main');
+    const stage = gallery.querySelector('.photo-stage');
+    const photos = [...stage.querySelectorAll('figure')];
+
+    for (const photo of photos) {
+      const original = photo.querySelector('img');
+      const glow = original.cloneNode();
+      glow.className = 'photo-glow';
+      glow.alt = '';
+      glow.setAttribute('aria-hidden', 'true');
+      original.after(glow);
+    }
+
+    const stops = [...gallery.querySelectorAll('.photo-stops div')];
+    const [previous, next] = stage.querySelectorAll('.photo-controls button');
+    let active = 0;
+
+    function updatePhoto() {
+      const scroll = -gallery.getBoundingClientRect().top;
+      active = stops.reduce((nearest, stop, index) =>
+        Math.abs(stop.offsetTop - scroll) < Math.abs(stops[nearest].offsetTop - scroll)
+          ? index : nearest, 0);
+      photos.forEach((photo, index) => photo.setAttribute('aria-hidden', String(index !== active)));
+      previous.setAttribute('aria-disabled', String(active === 0));
+      next.setAttribute('aria-disabled', String(active === stops.length - 1));
+    }
+
+    function movePhoto(direction) {
+      const target = stops[active + direction];
+      if (target) {
+        window.scrollTo({ top: window.scrollY + gallery.getBoundingClientRect().top + target.offsetTop });
+        updatePhoto();
+      }
+    }
+
+    previous.addEventListener('click', () => movePhoto(-1));
+    next.addEventListener('click', () => movePhoto(1));
+    window.addEventListener('keydown', (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+
+      switch (event.key) {
+        case 'ArrowLeft':
+        case 'ArrowUp':
+          event.preventDefault();
+          movePhoto(-1);
+          break;
+        case 'ArrowRight':
+        case 'ArrowDown':
+          event.preventDefault();
+          movePhoto(1);
+          break;
+      }
+    });
+    window.addEventListener('scroll', updatePhoto, { passive: true });
+    window.addEventListener('resize', updatePhoto);
+    window.addEventListener('pageshow', updatePhoto);
+    updatePhoto();
+  </script>
 </body>
 </html>
