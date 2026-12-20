@@ -186,6 +186,141 @@ img {
   color: #776e62;
 }
 
+.sketch-toggle {
+  position: fixed;
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1.5rem, env(safe-area-inset-right));
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: 0.2rem;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #776e62;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sketch-toggle[aria-pressed="true"] {
+  color: #332b22;
+}
+
+.sketch-toggle:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
+}
+
+.photo img.photo-sketch {
+  display: none;
+}
+
+.handwritten-label {
+  display: none;
+  width: auto;
+  height: 14px;
+  max-width: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+  filter: none;
+}
+
+.sketch-mode figcaption .handwritten-label,
+.sketch-mode ~ .contact .handwritten-label {
+  display: block;
+}
+
+.sketch-mode ~ .contact .contact-handwritten {
+  height: 16px;
+}
+
+.sketch-mode .lettered-label,
+.sketch-mode ~ .contact .lettered-label {
+  display: inline-block;
+  position: relative;
+  vertical-align: top;
+}
+
+.sketch-mode .lettered-label .handwritten-label,
+.sketch-mode ~ .contact .lettered-label .handwritten-label {
+  pointer-events: none;
+  user-select: none;
+}
+
+.sketch-mode .lettered-label .label-text,
+.sketch-mode ~ .contact .lettered-label .label-text {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  width: max-content;
+  height: 100%;
+  white-space: nowrap;
+  line-height: 14px;
+  color: transparent;
+  cursor: text;
+  user-select: text;
+  transform: scaleX(var(--selection-scale, 1));
+  transform-origin: left center;
+}
+
+.sketch-mode ~ .contact .lettered-label .label-text {
+  line-height: 16px;
+}
+
+.lettered-label .label-text::selection {
+  background: rgb(119 110 98 / 28%);
+}
+
+.photo-controls button .handdrawn-icon,
+.contact-camera .handdrawn-icon {
+  display: none;
+  width: 0.55rem;
+  height: 0.7rem;
+  aspect-ratio: auto;
+  object-fit: contain;
+  filter: none;
+}
+
+.photo-controls button:first-child .handdrawn-icon {
+  scale: -1 1;
+}
+
+.contact-camera .handdrawn-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.sketch-mode .photo-controls button svg,
+.sketch-mode ~ .contact .contact-camera svg,
+.sketch-mode ~ .contact-camera svg {
+  display: none;
+}
+
+.sketch-mode .photo-controls button .handdrawn-icon,
+.sketch-mode ~ .contact .contact-camera .handdrawn-icon,
+.sketch-mode ~ .contact-camera .handdrawn-icon {
+  display: block;
+}
+
+.sketch-mode:not(.single-photo) .photo img:not(.photo-sketch) {
+  display: none;
+}
+
+.sketch-mode .photo img.photo-sketch {
+  display: block;
+  filter: none;
+  object-position: center;
+}
+
+.sketch-mode:not(.single-photo) .photo {
+  box-shadow: none;
+}
+
+.sketch-mode:not(.single-photo) .photo::after {
+  display: none;
+}
+
 .single-photo {
   min-height: 100svh;
 }
@@ -217,4 +352,44 @@ img {
   left: 50%;
   translate: -50% 0;
   white-space: nowrap;
+}
+
+.contact-camera .back-icon {
+  box-sizing: border-box;
+  padding: 3px;
+  scale: -1 1;
+}
+
+.single-photo.sketch-mode figcaption .handwritten-label {
+  height: 12px;
+}
+
+.single-photo.sketch-mode figcaption .label-text {
+  line-height: 12px;
+}
+
+.single-photo.sketch-mode figcaption time .handwritten-label {
+  height: 11px;
+}
+
+.single-photo.sketch-mode figcaption time .label-text {
+  line-height: 11px;
+}
+
+@media (max-width: 375px) {
+  .single-photo.sketch-mode figcaption .handwritten-label {
+    height: 11px;
+  }
+
+  .single-photo.sketch-mode figcaption .label-text {
+    line-height: 11px;
+  }
+
+  .single-photo.sketch-mode figcaption time .handwritten-label {
+    height: 10px;
+  }
+
+  .single-photo.sketch-mode figcaption time .label-text {
+    line-height: 10px;
+  }
 }
