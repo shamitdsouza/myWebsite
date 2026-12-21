@@ -56,8 +56,6 @@ function movePhoto(direction) {
   }
 }
 
-// On touch screens the selected photo is explicit state. A swipe changes
-// that state once, just like an arrow tap, without changing page scroll.
 gallery.addEventListener('touchstart', event => {
   touchStart = null;
   if (!touchNavigation.matches || event.touches.length !== 1 ||
@@ -107,7 +105,6 @@ function restorePhotoOnResize() {
 }
 
 window.addEventListener('scroll', () => {
-  // Mobile navigation never depends on browser scroll or resize events.
   if (touchNavigation.matches ||
       viewportWidth !== window.innerWidth || viewportHeight !== window.innerHeight) return;
   updatePhoto();

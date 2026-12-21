@@ -394,7 +394,6 @@ img {
   }
 }
 
-/* Touch navigation changes the selected photo without moving the page. */
 @media (pointer: coarse) {
   :root.home-page {
     scroll-snap-type: none;
