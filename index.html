@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shamit D’Souza</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="photos.css?v=mobile-gallery-2">
-  <script src="sketch-mode.js" defer></script>
-  <script src="analytics.js" defer></script>
+  <link rel="stylesheet" href="assets/styles/site.css?v=mobile-gallery-2">
+  <script src="assets/scripts/gallery.js" defer></script>
+  <script src="assets/scripts/sketch-mode.js" defer></script>
+  <script src="assets/scripts/analytics.js" defer></script>
 </head>
 <body>
   <main class="home-gallery">
@@ -19,43 +20,43 @@
     <div class="photo-stage">
       <figure aria-hidden="false">
         <div class="photo photo-opening">
-          <img src="santa_clara.avif" width="1280" height="800"
+          <img src="assets/photos/santa-clara.avif" width="1280" height="800"
                alt="Aerial view of Santa Clara homes with hills on the horizon">
-          <img class="photo-sketch" src="illustrations/santa-clara-faithful-aligned.png" width="1983" height="793"
+          <img class="photo-sketch" src="assets/sketches/santa-clara.png" width="1983" height="793"
                alt="Sketch of Santa Clara">
         </div>
         <figcaption>
           <span class="lettered-label">
             <span class="label-text">Santa Clara, CA</span>
-            <img class="handwritten-label" src="illustrations/lettering/santa-clara.png" alt="" aria-hidden="true">
+            <img class="handwritten-label" src="assets/lettering/santa-clara-label.png" alt="" aria-hidden="true">
           </span>
         </figcaption>
       </figure>
       <figure aria-hidden="true">
         <div class="photo photo-graded">
-          <img src="bellarmine.jpg" width="820" height="328"
+          <img src="assets/photos/bellarmine-campus.jpg" width="820" height="328"
                alt="Bellarmine College Preparatory’s campus entrance and school sign">
-          <img class="photo-sketch" src="illustrations/bellarmine-transparent-fitted.png" width="1983" height="793"
+          <img class="photo-sketch" src="assets/sketches/bellarmine-campus.png" width="1983" height="793"
                alt="Sketch of Bellarmine">
         </div>
         <figcaption>
           <span class="lettered-label">
             <span class="label-text">San Jose, CA</span>
-            <img class="handwritten-label" src="illustrations/lettering/bellarmine.png" alt="" aria-hidden="true">
+            <img class="handwritten-label" src="assets/lettering/san-jose-label.png" alt="" aria-hidden="true">
           </span>
         </figcaption>
       </figure>
       <figure aria-hidden="true">
         <div class="photo photo-graded">
-          <img src="palo_alto2.jpg" width="900" height="360"
+          <img src="assets/photos/stanford-hoover-tower.jpg" width="900" height="360"
                alt="Stanford’s Hoover Tower above trees with hazy hills in the distance">
-          <img class="photo-sketch" src="illustrations/stanford-transparent-fitted.png" width="1983" height="793"
+          <img class="photo-sketch" src="assets/sketches/stanford-hoover-tower.png" width="1983" height="793"
                alt="Sketch of Hoover Tower">
         </div>
         <figcaption>
           <span class="lettered-label">
             <span class="label-text">Palo Alto, CA</span>
-            <img class="handwritten-label" src="illustrations/lettering/stanford.png" alt="" aria-hidden="true">
+            <img class="handwritten-label" src="assets/lettering/palo-alto-label.png" alt="" aria-hidden="true">
           </span>
         </figcaption>
       </figure>
@@ -64,13 +65,13 @@
           <svg viewBox="0 0 8 10" aria-hidden="true">
             <path d="M2 1 L6 5 L2 9"/>
           </svg>
-          <img class="handdrawn-icon" src="illustrations/lettering/chevron.png" alt="" aria-hidden="true">
+          <img class="handdrawn-icon" src="assets/lettering/chevron.png" alt="" aria-hidden="true">
         </button>
         <button type="button" aria-label="Next photo" aria-disabled="false">
           <svg viewBox="0 0 8 10" aria-hidden="true">
             <path d="M2 1 L6 5 L2 9"/>
           </svg>
-          <img class="handdrawn-icon" src="illustrations/lettering/chevron.png" alt="" aria-hidden="true">
+          <img class="handdrawn-icon" src="assets/lettering/chevron.png" alt="" aria-hidden="true">
         </button>
       </div>
     </div>
@@ -89,134 +90,12 @@
         <path d="M4 7h4l2-3h4l2 3h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2Z"/>
         <circle cx="12" cy="13" r="3.5"/>
       </svg>
-      <img class="handdrawn-icon" src="illustrations/lettering/camera.png" alt="" aria-hidden="true">
+      <img class="handdrawn-icon" src="assets/lettering/camera.png" alt="" aria-hidden="true">
     </a>
     <span class="lettered-label">
       <span class="contact-email label-text">shamit.dsouza@gmail.com</span>
-      <img class="handwritten-label contact-handwritten" src="illustrations/lettering/email-personal.png" alt="" aria-hidden="true">
+      <img class="handwritten-label contact-handwritten" src="assets/lettering/email-personal.png" alt="" aria-hidden="true">
     </span>
   </footer>
-  <script>
-    const gallery = document.querySelector('main');
-    const stage = gallery.querySelector('.photo-stage');
-    const photos = [...stage.querySelectorAll('figure')];
-    const email = document.querySelector('.contact-email');
-    const handwrittenEmail = document.querySelector('.contact-handwritten');
-    for (const photo of photos) {
-      const original = photo.querySelector('img');
-      const glow = original.cloneNode();
-      glow.className = 'photo-glow';
-      glow.alt = '';
-      glow.setAttribute('aria-hidden', 'true');
-      original.after(glow);
-    }
-
-    const stops = [...gallery.querySelectorAll('.photo-stops div')];
-    const [previous, next] = stage.querySelectorAll('.photo-controls button');
-    const touchNavigation = window.matchMedia('(pointer: coarse)');
-    let active = 0;
-    let viewportWidth = window.innerWidth;
-    let viewportHeight = window.innerHeight;
-    let touchStart = null;
-
-    function renderPhoto(index) {
-      if (index === active) return;
-      active = index;
-      photos.forEach((photo, i) => photo.setAttribute('aria-hidden', String(i !== active)));
-      previous.setAttribute('aria-disabled', String(active === 0));
-      next.setAttribute('aria-disabled', String(active === photos.length - 1));
-      email.textContent = active === 2 ? 'shamitd@stanford.edu' : 'shamit.dsouza@gmail.com';
-      handwrittenEmail.src = active === 2
-        ? 'illustrations/lettering/email-stanford.png'
-        : 'illustrations/lettering/email-personal.png';
-    }
-
-    function updatePhoto() {
-      if (touchNavigation.matches) return;
-      const scroll = -gallery.getBoundingClientRect().top;
-      const nearest = stops.reduce((nearest, stop, index) =>
-        Math.abs(stop.offsetTop - scroll) < Math.abs(stops[nearest].offsetTop - scroll)
-          ? index : nearest, 0);
-      renderPhoto(nearest);
-    }
-
-    function scrollToPhoto(index) {
-      window.scrollTo({ top: window.scrollY + gallery.getBoundingClientRect().top + stops[index].offsetTop });
-    }
-
-    function movePhoto(direction) {
-      const index = active + direction;
-      if (index < 0 || index >= photos.length) return;
-      if (touchNavigation.matches) {
-        renderPhoto(index);
-      } else {
-        scrollToPhoto(index);
-        updatePhoto();
-      }
-    }
-
-    // On touch screens the selected photo is explicit state. A swipe changes
-    // that state once, just like an arrow tap, without changing page scroll.
-    gallery.addEventListener('touchstart', event => {
-      touchStart = null;
-      if (!touchNavigation.matches || event.touches.length !== 1 ||
-          event.target.closest('button, a, figcaption')) return;
-      const touch = event.touches[0];
-      touchStart = { x: touch.clientX, y: touch.clientY };
-    }, { passive: true });
-
-    gallery.addEventListener('touchend', event => {
-      if (!touchStart || event.touches.length || event.changedTouches.length !== 1) {
-        touchStart = null;
-        return;
-      }
-      const touch = event.changedTouches[0];
-      const dx = touch.clientX - touchStart.x;
-      const dy = touch.clientY - touchStart.y;
-      touchStart = null;
-      const distance = Math.abs(dx) > Math.abs(dy) ? dx : dy;
-      if (Math.abs(distance) >= 45) movePhoto(distance < 0 ? 1 : -1);
-    }, { passive: true });
-
-    gallery.addEventListener('touchcancel', () => { touchStart = null; }, { passive: true });
-
-    previous.addEventListener('click', () => movePhoto(-1));
-    next.addEventListener('click', () => movePhoto(1));
-    window.addEventListener('keydown', (event) => {
-      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-
-      switch (event.key) {
-        case 'ArrowLeft':
-        case 'ArrowUp':
-          event.preventDefault();
-          movePhoto(-1);
-          break;
-        case 'ArrowRight':
-        case 'ArrowDown':
-          event.preventDefault();
-          movePhoto(1);
-          break;
-      }
-    });
-    function restorePhotoOnResize() {
-      if (viewportWidth === window.innerWidth && viewportHeight === window.innerHeight) return;
-      viewportWidth = window.innerWidth;
-      viewportHeight = window.innerHeight;
-      if (!touchNavigation.matches) scrollToPhoto(active);
-    }
-
-    window.addEventListener('scroll', () => {
-      // Mobile navigation never depends on browser scroll or resize events.
-      if (touchNavigation.matches ||
-          viewportWidth !== window.innerWidth || viewportHeight !== window.innerHeight) return;
-      updatePhoto();
-    }, { passive: true });
-    window.addEventListener('resize', restorePhotoOnResize);
-    touchNavigation.addEventListener('change', () => {
-      if (!touchNavigation.matches) scrollToPhoto(active);
-    });
-    window.addEventListener('pageshow', updatePhoto);
-    updatePhoto();
-  </script>
 </body>
 </html>

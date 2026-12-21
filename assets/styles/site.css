@@ -134,7 +134,7 @@ figcaption,
   content: "";
   position: absolute;
   inset: 0;
-  background: url("film-grain.png") repeat;
+  background: url("../textures/film-grain.png") repeat;
   mix-blend-mode: soft-light;
   opacity: 0.19;
   pointer-events: none;
