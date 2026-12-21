@@ -230,8 +230,16 @@ img {
   display: block;
 }
 
+.sketch-mode ~ .contact .lettered-label {
+  --email-height: 16px;
+}
+
+.sketch-mode ~ .contact .stanford-email {
+  --email-height: 13px;
+}
+
 .sketch-mode ~ .contact .contact-handwritten {
-  height: 16px;
+  height: var(--email-height);
 }
 
 .sketch-mode .lettered-label,
@@ -265,7 +273,7 @@ img {
 }
 
 .sketch-mode ~ .contact .lettering-ready .label-text {
-  line-height: 16px;
+  line-height: var(--email-height);
 }
 
 .lettered-label .label-text::selection {

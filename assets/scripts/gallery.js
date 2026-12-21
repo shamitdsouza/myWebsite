@@ -36,6 +36,7 @@ function renderPhoto(index) {
   previous.setAttribute('aria-disabled', String(active === 0));
   next.setAttribute('aria-disabled', String(active === photos.length - 1));
   email.textContent = active === 2 ? 'shamitd@stanford.edu' : 'shamit.dsouza@gmail.com';
+  emailLabel.classList.toggle('stanford-email', active === 2);
   handwrittenEmail.src = active === 2
     ? 'assets/lettering/email-stanford.png'
     : 'assets/lettering/email-personal.png';
