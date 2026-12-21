@@ -113,6 +113,8 @@
     const stops = [...gallery.querySelectorAll('.photo-stops div')];
     const [previous, next] = stage.querySelectorAll('.photo-controls button');
     let active = 0;
+    let viewportWidth = window.innerWidth;
+    let viewportHeight = window.innerHeight;
 
     function updatePhoto() {
       const scroll = -gallery.getBoundingClientRect().top;
@@ -154,8 +156,20 @@
           break;
       }
     });
-    window.addEventListener('scroll', updatePhoto, { passive: true });
-    window.addEventListener('resize', updatePhoto);
+    function restorePhotoOnResize() {
+      if (viewportWidth === window.innerWidth && viewportHeight === window.innerHeight) return;
+      const target = stops[active];
+      viewportWidth = window.innerWidth;
+      viewportHeight = window.innerHeight;
+      window.scrollTo({ top: window.scrollY + gallery.getBoundingClientRect().top + target.offsetTop });
+    }
+
+    window.addEventListener('scroll', () => {
+      // Safari may adjust the scroll position before dispatching its resize event.
+      if (viewportWidth !== window.innerWidth || viewportHeight !== window.innerHeight) return;
+      updatePhoto();
+    }, { passive: true });
+    window.addEventListener('resize', restorePhotoOnResize);
     window.addEventListener('pageshow', updatePhoto);
     updatePhoto();
   </script>

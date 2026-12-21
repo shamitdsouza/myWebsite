@@ -393,3 +393,65 @@ img {
     line-height: 10px;
   }
 }
+
+/* Keep the gallery's scroll range stable when a mobile browser changes its toolbar height. */
+@media (pointer: coarse) {
+  main {
+    min-height: calc(100dvh + 200px);
+  }
+
+  .single-photo {
+    min-height: 100dvh;
+  }
+
+  .photo-stage {
+    min-height: 100dvh;
+    padding-top: clamp(3rem, 11svh, 7rem);
+  }
+
+  .photo-controls {
+    gap: 0;
+    transform: translateY(16px);
+  }
+
+  .photo-controls button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .contact-camera,
+  .sketch-toggle {
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    right: max(0.75rem, env(safe-area-inset-right));
+  }
+
+  .contact-camera {
+    bottom: max(0.25rem, env(safe-area-inset-bottom));
+  }
+
+  .sketch-toggle {
+    top: max(0.25rem, env(safe-area-inset-top));
+  }
+}
+
+@media (pointer: coarse) and (orientation: landscape) {
+  .photo-stage {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  figure,
+  .photo-controls {
+    width: min(100%, 48rem, calc((100svh - 7rem) * 2.5));
+  }
+
+  .single-photo figure,
+  .single-photo .photo-controls {
+    width: min(100%, 48rem, calc((100svh - 7rem) * 16 / 9));
+  }
+}
