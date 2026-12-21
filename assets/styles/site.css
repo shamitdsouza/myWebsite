@@ -226,7 +226,7 @@ img {
 }
 
 .sketch-mode figcaption .handwritten-label,
-.sketch-mode ~ .contact .handwritten-label {
+.sketch-mode ~ .contact .lettering-ready .handwritten-label {
   display: block;
 }
 
@@ -248,7 +248,7 @@ img {
 }
 
 .sketch-mode .lettered-label .label-text,
-.sketch-mode ~ .contact .lettered-label .label-text {
+.sketch-mode ~ .contact .lettering-ready .label-text {
   position: absolute;
   left: 0;
   top: 0;
@@ -264,7 +264,7 @@ img {
   transform-origin: left center;
 }
 
-.sketch-mode ~ .contact .lettered-label .label-text {
+.sketch-mode ~ .contact .lettering-ready .label-text {
   line-height: 16px;
 }
 

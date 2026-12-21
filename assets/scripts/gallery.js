@@ -3,6 +3,15 @@ const stage = gallery.querySelector('.photo-stage');
 const photos = [...stage.querySelectorAll('figure')];
 const email = document.querySelector('.contact-email');
 const handwrittenEmail = document.querySelector('.contact-handwritten');
+const emailLabel = handwrittenEmail.closest('.lettered-label');
+
+function updateEmailLettering() {
+  emailLabel.classList.toggle('lettering-ready', handwrittenEmail.complete && handwrittenEmail.naturalWidth > 0);
+}
+
+handwrittenEmail.addEventListener('load', updateEmailLettering);
+handwrittenEmail.addEventListener('error', updateEmailLettering);
+updateEmailLettering();
 for (const photo of photos) {
   const original = photo.querySelector('img');
   const glow = original.cloneNode();
@@ -30,6 +39,7 @@ function renderPhoto(index) {
   handwrittenEmail.src = active === 2
     ? 'assets/lettering/email-stanford.png'
     : 'assets/lettering/email-personal.png';
+  updateEmailLettering();
 }
 
 function updatePhoto() {
