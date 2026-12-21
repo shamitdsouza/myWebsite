@@ -394,14 +394,24 @@ img {
   }
 }
 
-/* Keep the gallery's scroll range stable when a mobile browser changes its toolbar height. */
+/* Touch navigation changes the selected photo without moving the page. */
 @media (pointer: coarse) {
-  main {
-    min-height: calc(100dvh + 200px);
+  :root.home-page {
+    scroll-snap-type: none;
   }
 
+  .home-gallery,
   .single-photo {
     min-height: 100dvh;
+  }
+
+  .home-gallery .photo-stops {
+    display: none;
+  }
+
+  .home-gallery .photo-stage {
+    position: relative;
+    touch-action: pinch-zoom;
   }
 
   .photo-stage {
